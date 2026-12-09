@@ -56,9 +56,36 @@ describe('handleSurfaceClick', () => {
         expect(panel.innerHTML).toContain('30.00° N, 80.50° W');
         expect(panel.innerHTML).toContain('<strong>Matching observations:</strong> 2');
         expect(panel.innerHTML).toContain('gpc1_mg_spectrum');
-        expect(panel.innerHTML).toContain('rate: 3.75 counts per second per unit solar monitor rate');
-        expect(panel.innerHTML).toContain('Unavailable');
-        expect(panel.innerHTML).toContain('Spatially weighted channel rates');
+        expect(panel.innerHTML).toContain('Integrated spectra (2 observations)');
+        expect(panel.innerHTML).toContain('aria-label="gpc1_mg_spectrum, channels 10 to 11"');
+        expect(panel.innerHTML).toContain('No data for this spectrum.');
+    });
+
+    it('requests only solar-flare observations when the filter is enabled', async () => {
+        const fetchMock = stubBrowser(async () => ({
+            ok: true,
+            json: async () => ({
+                lon: 10,
+                lat: -10,
+                observation_count: 0,
+                flare_only: true,
+                spectra: {
+                    gpc1_mg_spectrum: null,
+                    gpc2_al_spectrum: null,
+                    gpc3_un_spectrum: null,
+                    solar_mon_spectrum: null
+                }
+            })
+        }));
+
+        await handleSurfaceClick({ x: 0, y: 0, coordinate: [10, 10] }, true);
+
+        expect(fetchMock).toHaveBeenCalledWith(
+            `${XRS_API_BASE}/xrs?lon=10&lat=-10&flare_only=true`
+        );
+        expect(panel.innerHTML).toContain(
+            'No solar-flare XRS observations have a footprint covering this position.'
+        );
     });
 
     it('explains when no observation footprint covers the selected position', async () => {

@@ -6,13 +6,23 @@ import { handleSurfaceClick, handleSurfaceHover } from './handlers.ts';
 import { buildSelectionLayer } from './selection.ts';
 import type { DeckPickingInfo } from './types.ts';
 
+const flareOnlyCheckbox = document.getElementById('flare-only') as HTMLInputElement;
+let lastSelectedInfo: DeckPickingInfo<unknown> | undefined;
+
 const mapLayer = buildMapLayer((info: DeckPickingInfo<unknown>) => {
     if (!info.coordinate) return;
+    lastSelectedInfo = info;
     const [lon, pickedLatitude] = info.coordinate;
     showSelection({ lon, lat: toGeographicLatitude(pickedLatitude) });
-    void handleSurfaceClick(info);
+    void handleSurfaceClick(info, flareOnlyCheckbox.checked);
 });
 const referenceLayer = buildReferenceLayer();
+
+flareOnlyCheckbox.addEventListener('change', () => {
+    if (lastSelectedInfo) {
+        void handleSurfaceClick(lastSelectedInfo, flareOnlyCheckbox.checked);
+    }
+});
 
 const deckInstance = new Deck({
     parent: document.getElementById('map-container') as HTMLDivElement,

@@ -6,7 +6,7 @@ export type SpectrumName =
 
 export type SpectraByName = Record<SpectrumName, Array<number | null> | null>;
 
-/** Exposure-normalized spectra returned by GET /api/xrs?lon=&lat=. */
+/** Exposure-normalized spectra returned by GET /api/xrs?lon=&lat=[&flare_only=true]. */
 export interface XrsSpectraPayload {
     lon: number;
     lat: number;

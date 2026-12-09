@@ -34,7 +34,10 @@ export function handleSurfaceHover(coordinate: number[] | undefined): string {
 // Clicks can arrive faster than the server answers; only the latest one may update the sidebar.
 let latestRequest = 0;
 
-export async function handleSurfaceClick(info: DeckPickingInfo<unknown>): Promise<void> {
+export async function handleSurfaceClick(
+    info: DeckPickingInfo<unknown>,
+    flareOnly = false
+): Promise<void> {
     if (!info.coordinate) return;
 
     // The rendered layers use FLIP_Y_MATRIX, so picked y has the opposite sign.
@@ -49,7 +52,8 @@ export async function handleSurfaceClick(info: DeckPickingInfo<unknown>): Promis
     panel.innerHTML = `<p>Loading XRS data for ${positionLabel}...</p>`;
 
     try {
-        const res = await fetch(`${XRS_API_BASE}/xrs?lon=${lonEast}&lat=${lat}`);
+        const flareFilter = flareOnly ? '&flare_only=true' : '';
+        const res = await fetch(`${XRS_API_BASE}/xrs?lon=${lonEast}&lat=${lat}${flareFilter}`);
 
         if (!res.ok) {
             throw new Error(`Request failed: ${res.status}`);
@@ -64,7 +68,9 @@ export async function handleSurfaceClick(info: DeckPickingInfo<unknown>): Promis
             <p><strong>Matching observations:</strong> ${count}</p>
             ${count
                 ? renderSpectra(details)
-                : '<p>No XRS observations have a footprint covering this position.</p>'}
+                : flareOnly
+                    ? '<p>No solar-flare XRS observations have a footprint covering this position.</p>'
+                    : '<p>No XRS observations have a footprint covering this position.</p>'}
         `;
     } catch (e) {
         if (request !== latestRequest) return;
