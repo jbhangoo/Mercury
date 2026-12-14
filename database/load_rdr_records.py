@@ -39,8 +39,8 @@ HERE = Path(__file__).resolve().parent
 
 if __package__:
     from .database_consts import XRS_ARCHIVE_DIR
-    from .pds2db.pds_downloader import download_rdr_day
-    from .pds2db.pds_consts import (
+    from .messenger.pds2db.pds_downloader import download_rdr_day
+    from .messenger.pds2db.pds_consts import (
         FOOTPRINT_APPLIED,
         FOOTPRINT_MATCHED_BY_TIME,
         FOOTPRINT_PROBLEM,
@@ -49,8 +49,8 @@ if __package__:
     )
 else:
     from database.database_consts import XRS_ARCHIVE_DIR
-    from database.pds2db.pds_downloader import download_rdr_day
-    from database.pds2db.pds_consts import (
+    from database.messenger.pds2db.pds_downloader import download_rdr_day
+    from database.messenger.pds2db.pds_consts import (
         FOOTPRINT_APPLIED,
         FOOTPRINT_MATCHED_BY_TIME,
         FOOTPRINT_PROBLEM,
@@ -133,9 +133,9 @@ def main(argv: list[str] | None = None) -> int:
 
     from sqlalchemy import create_engine
     if __package__:
-        from .pds2db.rdr_updater import RDRUpdater
+        from .messenger.pds2db.rdr_updater import RDRUpdater
     else:
-        from pds2db.rdr_updater import RDRUpdater
+        from database.messenger.pds2db.rdr_updater import RDRUpdater
 
     engine = create_engine(dsn)
     updater = RDRUpdater(engine)

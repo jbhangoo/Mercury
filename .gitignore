@@ -14,7 +14,7 @@ yarn-error.log*
 .pnp.js
 
 # Downloaded archive data is kept out of git.
-/messenger_archive/xrs/
+/database/messenger/data_archive/xrs/
 /database/backups/
 
 # Local tooling

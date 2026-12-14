@@ -6,7 +6,7 @@ Load every CDR record file for one day into the xrs table.
     python -m database.load_cdr_records 2013-04-11 --rerun
     python -m database.load_cdr_records 2013-04-11 --dry-run
 
-The day's files are expected at messenger_archive/xrs/data/YYYY/MM/DD/xrscdr*.dat, each with its
+The day's files are expected at database/messenger/data_archive/xrs/data/YYYY/MM/DD/xrscdr*.dat, each with its
 .xml label beside it. By default, the day's files are downloaded from PDS first.
 Use --rerun to insert data from files already on disk without downloading. Each file is
 loaded in its own transaction, so a bad file is reported and skipped without
@@ -32,10 +32,10 @@ HERE = Path(__file__).resolve().parent
 
 if __package__:
     from .database_consts import XRS_ARCHIVE_DIR
-    from .pds2db.pds_downloader import download_cdr_day
+    from .messenger.pds2db.pds_downloader import download_cdr_day
 else:
     from database.database_consts import XRS_ARCHIVE_DIR
-    from database.pds2db.pds_downloader import download_cdr_day
+    from database.messenger.pds2db.pds_downloader import download_cdr_day
 
 
 def resolve_dsn() -> str | None:
@@ -92,9 +92,9 @@ def main(argv: list[str] | None = None) -> int:
 
     from sqlalchemy import create_engine
     if __package__:
-        from .pds2db.cdr_loader import CDRLoader
+        from .messenger.pds2db.cdr_loader import CDRLoader
     else:
-        from pds2db.cdr_loader import CDRLoader
+        from database.messenger.pds2db.cdr_loader import CDRLoader
 
     engine = create_engine(dsn)
     loader = CDRLoader(engine)

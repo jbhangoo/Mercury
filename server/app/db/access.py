@@ -38,7 +38,7 @@ from .schema import DETAIL_COLUMNS, SPECTRUM_SEARCH_COLUMNS, xrs
 
 _MAX_XRS_SEARCH_RADIUS_KM = 2500.0
 
-# Same value as database/pds2db/consts.py (the server image does not contain that package;
+# Same value as database/messenger/pds2db/pds_consts.py (the server image does not contain that package;
 # tests/server/test_db_access.py checks the two stay equal).
 MERCURY_RADIUS_KM = 2439.4
 

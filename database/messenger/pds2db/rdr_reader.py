@@ -9,7 +9,7 @@ start and stop times and its spacecraft clock counts. The partition and MET that
 tie a footprint to its CDR row are in the file name, and the label repeats them
 as "<partition>/<MET>"; read_footprint() checks that the two agree.
 
-    from database.pds2db.rdr_reader import RDRReader, parse_footprint_name
+    from database.messenger.pds2db.rdr_reader import RDRReader, parse_footprint_name
     footprint = RDRReader().read_footprint("xrs_fp_2_007976872.csv")
     footprint.vertices["latitude"], footprint.vertices["longitude"]
     partition, met = parse_footprint_name("xrs_fp_2_007976872.csv")

@@ -5,8 +5,8 @@ from types import SimpleNamespace
 
 import pytest
 
-from database.pds2db import rdr_updater
-from database.pds2db.pds_consts import (
+from database.messenger.pds2db import rdr_updater
+from database.messenger.pds2db.pds_consts import (
     FOOTPRINT_AMBIGUOUS,
     FOOTPRINT_BORESIGHT_OUTSIDE,
     FOOTPRINT_MATCHED_BY_TIME,
@@ -16,10 +16,10 @@ from database.pds2db.pds_consts import (
     FOOTPRINT_UPDATED,
     MET_PARTITION_STRIDE,
 )
-from database.pds2db.cdr_parser import parse_utc
-from database.pds2db.cdr_reader import CDRReader
-from database.pds2db.rdr_reader import RDRReader
-from database.pds2db.rdr_updater import RDRUpdater, cdr_met_for
+from database.messenger.pds2db.cdr_parser import parse_utc
+from database.messenger.pds2db.cdr_reader import CDRReader
+from database.messenger.pds2db.rdr_reader import RDRReader
+from database.messenger.pds2db.rdr_updater import RDRUpdater, cdr_met_for
 
 START = datetime(2013, 4, 2, 0, 3, 12, tzinfo=timezone.utc)
 CSV_PATH = Path("xrs_fp_2_007184992.csv")

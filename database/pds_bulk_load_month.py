@@ -6,7 +6,7 @@ Run from root directory with:
     python database/pds_bulk_load_month.py YYYY MM rdr
     python database/pds_bulk_load_month.py YYYY MM cdr --rerun
 
-The daily loader writes products under ``messenger_archive/xrs``. Use --rerun
+The daily loader writes products under ``database/messenger/data_archive/xrs``. Use --rerun
 to reload files already on disk without downloading them again.
 """
 from __future__ import annotations

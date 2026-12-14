@@ -2,7 +2,7 @@ from datetime import date
 
 import pytest
 
-from database.pds2db import pds_downloader
+from database.messenger.pds2db import pds_downloader
 
 
 @pytest.mark.parametrize(

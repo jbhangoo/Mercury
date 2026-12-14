@@ -12,7 +12,7 @@ roughly 10 km, apart, so the circle can poke out of the footprint by at most a f
 Everything is done with 3-D unit vectors on a sphere of Mercury's radius, so the
 antimeridian, the 0/360 wrap and the poles need no special handling.
 
-    from database.pds2db.rdr_parser import footprint_radius
+    from database.messenger.pds2db.rdr_parser import footprint_radius
     result = footprint_radius(64.61, -169.11, vertices)
     result.radius_km, result.inside
 

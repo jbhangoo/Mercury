@@ -31,7 +31,7 @@ def test_main_reports_rows_as_upserted(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr(load_cdr_records, "day_files", lambda day: [SAMPLE_CDR_FILE])
     monkeypatch.setattr(load_cdr_records, "resolve_dsn", lambda: "postgresql+psycopg://test")
     monkeypatch.setattr("sqlalchemy.create_engine", lambda dsn: FakeEngine())
-    monkeypatch.setattr("database.pds2db.cdr_loader.CDRLoader", SuccessfulLoader)
+    monkeypatch.setattr("database.messenger.pds2db.cdr_loader.CDRLoader", SuccessfulLoader)
 
     assert load_cdr_records.main(["2013-04-11"]) == 0
 
@@ -55,7 +55,7 @@ def test_main_reports_database_insertion_failure(tmp_path, monkeypatch, capsys):
         def load_file(self, path):
             raise RuntimeError("database write failed")
 
-    monkeypatch.setattr("database.pds2db.cdr_loader.CDRLoader", FailingLoader)
+    monkeypatch.setattr("database.messenger.pds2db.cdr_loader.CDRLoader", FailingLoader)
 
     assert load_cdr_records.main(["2013-04-11", "--rerun"]) == 1
 

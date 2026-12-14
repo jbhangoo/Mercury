@@ -1,7 +1,7 @@
 import hashlib
 
-from database.pds2db.file_downloader import download
-from database.pds2db.pds4_checksum import verify_file
+from database.messenger.pds2db.file_downloader import download
+from database.messenger.pds2db.pds4_checksum import verify_file
 
 
 class FakeResponse:

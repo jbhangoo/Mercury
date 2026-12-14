@@ -5,7 +5,7 @@ from types import SimpleNamespace
 import pytest
 
 from database import load_rdr_records
-from database.pds2db.pds_consts import (
+from database.messenger.pds2db.pds_consts import (
     FOOTPRINT_AMBIGUOUS,
     FOOTPRINT_BORESIGHT_OUTSIDE,
     FOOTPRINT_MATCHED_BY_TIME,
@@ -14,7 +14,7 @@ from database.pds2db.pds_consts import (
     FOOTPRINT_UNMATCHED,
     FOOTPRINT_UPDATED,
 )
-from database.pds2db.rdr_updater import FootprintUpdate
+from database.messenger.pds2db.rdr_updater import FootprintUpdate
 
 
 DAY = date(2013, 4, 11)
@@ -90,7 +90,7 @@ def test_main_processes_sample_file_and_disposes_engine(monkeypatch, capsys):
             update_calls.append((path, force))
             return FootprintUpdate(path.name, FOOTPRINT_UPDATED, 300.0, offset_seconds=0.1, row_id=7)
 
-    monkeypatch.setattr("database.pds2db.rdr_updater.RDRUpdater", Updater)
+    monkeypatch.setattr("database.messenger.pds2db.rdr_updater.RDRUpdater", Updater)
     missing_calls = []
     monkeypatch.setattr(
         load_rdr_records,

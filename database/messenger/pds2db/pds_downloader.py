@@ -8,7 +8,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 from urllib.parse import unquote, urlsplit
 
-from ..database_consts import XRS_ARCHIVE_DIR
+from ...database_consts import XRS_ARCHIVE_DIR
 from .file_downloader import download, list_dir, make_session
 from .pds4_checksum import verify_file
 

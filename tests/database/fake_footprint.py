@@ -5,7 +5,7 @@ from pathlib import Path
 
 import numpy as np
 
-from database.pds2db.rdr_reader import VERTEX_DTYPE
+from database.messenger.pds2db.rdr_reader import VERTEX_DTYPE
 
 MERCURY_RADIUS_KM = 2439.4
 NS = "http://pds.nasa.gov/pds4/pds/v1"
